@@ -85,6 +85,12 @@
     });
   }
 
+  /* ---- Dated notices: remove once their date has passed ---- */
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    var until = new Date(el.getAttribute('data-until') + 'T00:00:00');
+    if (!isNaN(until) && new Date() >= until) el.remove();
+  });
+
   /* ---- Footer year ---- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
